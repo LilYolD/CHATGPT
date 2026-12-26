@@ -12,7 +12,7 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
     app: "CHATGPT",
-    ai: "Google Gemini"
+    ai: "Google Gemini 3.5 Flash Lite"
   });
 });
 
@@ -47,7 +47,7 @@ app.post("/api/chat", async (req, res) => {
     }));
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -94,7 +94,7 @@ app.post("/api/chat", async (req, res) => {
     console.error("SERVER ERROR:", error);
 
     res.status(500).json({
-      error: error.message || "Ошибка сервера ИИ"
+      error: error.message || "Ошибка сервера"
     });
   }
 });
